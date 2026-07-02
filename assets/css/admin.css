@@ -1,0 +1,51 @@
+/* Job Portal Admin Styles */
+
+.job-meta-box {
+    padding: 15px;
+    background-color: #f9f9f9;
+}
+
+.meta-row {
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.meta-row label {
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #333;
+}
+
+.meta-row input[type="text"],
+.meta-row input[type="number"],
+.meta-row select,
+.meta-row textarea {
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+}
+
+.meta-row input[type="text"]:focus,
+.meta-row input[type="number"]:focus,
+.meta-row select:focus,
+.meta-row textarea:focus {
+    border-color: #0073aa;
+    box-shadow: 0 0 0 1px #0073aa;
+    outline: none;
+}
+
+.meta-row textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+/* Admin Table Columns */
+.column-job_location,
+.column-job_salary,
+.column-job_type,
+.column-work_location {
+    width: 15%;
+}

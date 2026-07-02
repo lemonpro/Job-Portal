@@ -1,0 +1,26 @@
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# WordPress
+wp-config.php
+wp-content/plugins/*/
+wp-content/themes/*/
+wp-content/uploads/
+wp-*.php
+wpml-config.xml
+
+# Dependencies
+node_modules/
+composer.lock
+
+# Logs
+*.log
+
+# OS
+Thumbs.db
+.DS_Store

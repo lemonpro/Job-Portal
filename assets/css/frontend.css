@@ -1,0 +1,243 @@
+/* Job Portal Frontend Styles */
+
+.job-portal-wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.job-portal-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.job-portal-header h1 {
+    font-size: 36px;
+    color: #333;
+    margin: 0;
+}
+
+/* Filter Section */
+.job-portal-filters {
+    background-color: #f5f5f5;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 30px;
+}
+
+#job-filter-form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    align-items: flex-end;
+}
+
+.filter-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.filter-group input,
+.filter-group select {
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+    background-color: white;
+}
+
+.filter-group input:focus,
+.filter-group select:focus {
+    outline: none;
+    border-color: #0073aa;
+    box-shadow: 0 0 0 1px #0073aa;
+}
+
+/* Job List */
+.job-portal-list {
+    display: grid;
+    gap: 20px;
+}
+
+.job-card {
+    background-color: white;
+    border: 1px solid #eee;
+    border-radius: 8px;
+    padding: 20px;
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.job-card:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transform: translateY(-2px);
+}
+
+.job-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+    margin-bottom: 15px;
+}
+
+.job-card-header h3 {
+    margin: 0;
+    font-size: 22px;
+    color: #333;
+}
+
+.job-card-header h3 a {
+    color: #0073aa;
+    text-decoration: none;
+}
+
+.job-card-header h3 a:hover {
+    text-decoration: underline;
+}
+
+.job-badge {
+    display: inline-block;
+    background-color: #0073aa;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.job-card-body {
+    margin-bottom: 15px;
+}
+
+.job-excerpt {
+    color: #666;
+    line-height: 1.6;
+    margin: 0 0 15px 0;
+}
+
+.job-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.job-meta span {
+    display: flex;
+    align-items: center;
+    color: #666;
+    font-size: 14px;
+}
+
+.job-meta span i {
+    margin-right: 6px;
+}
+
+.job-card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 15px;
+    border-top: 1px solid #eee;
+}
+
+/* Buttons */
+.btn {
+    display: inline-block;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.btn-primary {
+    background-color: #0073aa;
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: #005a87;
+}
+
+.btn-secondary {
+    background-color: #f0f0f0;
+    color: #333;
+}
+
+.btn-secondary:hover {
+    background-color: #e0e0e0;
+}
+
+/* No Jobs Message */
+.no-jobs-found {
+    text-align: center;
+    padding: 40px 20px;
+    color: #999;
+    font-size: 16px;
+}
+
+/* Pagination */
+.job-pagination {
+    text-align: center;
+    margin-top: 30px;
+    padding: 20px 0;
+}
+
+.job-pagination a,
+.job-pagination span {
+    display: inline-block;
+    padding: 8px 12px;
+    margin: 0 4px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    color: #0073aa;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.job-pagination a:hover {
+    background-color: #0073aa;
+    color: white;
+}
+
+.job-pagination .page-numbers.current {
+    background-color: #0073aa;
+    color: white;
+    border-color: #0073aa;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .job-portal-wrapper {
+        padding: 15px;
+    }
+
+    #job-filter-form {
+        grid-template-columns: 1fr;
+    }
+
+    .job-card-header {
+        flex-direction: column;
+    }
+
+    .job-badge {
+        margin-top: 10px;
+    }
+
+    .job-meta {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .job-card-footer {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .btn {
+        width: 100%;
+        text-align: center;
+    }
+}
