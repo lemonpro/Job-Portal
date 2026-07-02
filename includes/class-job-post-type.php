@@ -11,7 +11,8 @@ class Job_Post_Type {
     }
 
     private function __construct() {
-        add_action( 'init', array( $this, 'register_post_type' ) );
+        // Register post type on init hook with priority 5 (before other init hooks)
+        add_action( 'init', array( $this, 'register_post_type' ), 5 );
     }
 
     public function register_post_type() {
@@ -42,9 +43,9 @@ class Job_Post_Type {
             'show_ui'           => true,
             'show_in_menu'      => true,
             'query_var'         => true,
-            'rewrite'           => array( 'slug' => 'jobs' ),
+            'rewrite'           => array( 'slug' => 'jobs', 'with_front' => true ),
             'capability_type'   => 'post',
-            'has_archive'       => 'jobs',
+            'has_archive'       => true,
             'hierarchical'      => false,
             'menu_position'     => 5,
             'menu_icon'         => 'dashicons-briefcase',

@@ -11,7 +11,8 @@ class Job_Taxonomy {
     }
 
     private function __construct() {
-        add_action( 'init', array( $this, 'register_taxonomies' ) );
+        // Register taxonomies on init hook with priority 10
+        add_action( 'init', array( $this, 'register_taxonomies' ), 10 );
     }
 
     public function register_taxonomies() {

@@ -15,12 +15,16 @@ class Job_Portal {
     }
 
     private function init_hooks() {
-        add_action( 'init', array( $this, 'initialize_classes' ) );
+        // Initialize classes on init hook with priority 20 (after post type registration)
+        add_action( 'init', array( $this, 'initialize_classes' ), 20 );
+        
+        // Load admin and frontend assets
         add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_admin_assets' ) );
         add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_frontend_assets' ) );
     }
 
     public function initialize_classes() {
+        // Initialize all classes
         Job_Post_Type::get_instance();
         Job_Taxonomy::get_instance();
         Job_Meta::get_instance();
@@ -39,8 +43,16 @@ class Job_Portal {
     }
 
     public static function activate() {
+        // Register post type
         Job_Post_Type::get_instance()->register_post_type();
         Job_Taxonomy::get_instance()->register_taxonomies();
+        
+        // Flush rewrite rules
+        flush_rewrite_rules();
+    }
+
+    public static function deactivate() {
+        // Flush rewrite rules on deactivation
         flush_rewrite_rules();
     }
 }
